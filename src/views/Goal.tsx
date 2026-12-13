@@ -2,7 +2,6 @@ import { Badges } from '../components/Badges.tsx'
 import { BudgetCard } from '../components/BudgetCard.tsx'
 import { GoalCard } from '../components/GoalCard.tsx'
 import { Simulator } from '../components/Simulator.tsx'
-import { PageTitle } from '../components/ui.tsx'
 import type { Money } from '../state/useMoney.ts'
 
 export function Goal({
@@ -18,7 +17,6 @@ export function Goal({
   const { transactions, goal, settings } = state
   return (
     <>
-      <PageTitle title="Goal" />
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
         <GoalCard goal={goal} transactions={transactions} today={today} onEdit={onEditGoal} />
         <BudgetCard

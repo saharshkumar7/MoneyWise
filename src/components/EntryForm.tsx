@@ -59,12 +59,12 @@ export function EntryForm({
       <form ref={formRef} noValidate onSubmit={submit} className="space-y-4">
         <fieldset>
           <legend className="sr-only">Type</legend>
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-full bg-neutral-100 p-1">
             {TYPES.map(({ value, label, selected }) => (
               <label
                 key={value}
                 className={cn(
-                  'relative flex min-h-11 cursor-pointer items-center justify-center rounded-lg text-sm font-semibold text-muted has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-accent',
+                  'relative flex min-h-11 cursor-pointer items-center justify-center rounded-full text-sm font-semibold text-muted has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-accent',
                   selected,
                 )}
               >
@@ -93,7 +93,7 @@ export function EntryForm({
               placeholder="0"
               className={cn(
                 inputClass(Boolean(errors.amount)),
-                'min-h-14 text-2xl font-bold placeholder:text-slate-400',
+                'min-h-14 text-2xl font-bold placeholder:text-neutral-400',
               )}
             />
           )}
@@ -106,8 +106,8 @@ export function EntryForm({
               <label
                 key={category}
                 className={cn(
-                  'relative flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border bg-white px-3 text-sm font-medium has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent has-focus-visible:outline-2 has-focus-visible:outline-accent',
-                  errors.category ? 'border-outflow' : 'border-slate-300',
+                  'relative flex min-h-11 cursor-pointer items-center gap-2 rounded-full border bg-white px-4 text-sm font-medium has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent has-focus-visible:outline-2 has-focus-visible:outline-accent',
+                  errors.category ? 'border-outflow' : 'border-neutral-300',
                 )}
               >
                 <input

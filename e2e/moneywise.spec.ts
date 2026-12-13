@@ -371,6 +371,12 @@ test.describe('resilience', () => {
 })
 
 test.describe('layout', () => {
+  test('the hero headline follows the goal', async ({ app }) => {
+    await expect(app.getByRole('heading', { level: 1 })).toHaveText('₹949 away from Wireless Headphones.')
+    await clearAll(app)
+    await expect(app.getByRole('heading', { level: 1 })).toHaveText('Small savings, big plans.')
+  })
+
   const overflow = (page: Page) =>
     page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 

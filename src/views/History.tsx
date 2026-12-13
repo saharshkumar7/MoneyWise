@@ -1,7 +1,7 @@
 import { Search, SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import { EntryRow } from '../components/EntryRow.tsx'
-import { Button, Card, DateInput, EmptyState, Field, FieldError, PageTitle, cn, inputClass } from '../components/ui.tsx'
+import { Button, Card, DateInput, EmptyState, Field, FieldError, cn, inputClass } from '../components/ui.tsx'
 import { addDays, formatRelativeDate, isValidISODate, startOfMonth } from '../lib/dates.ts'
 import {
   EMPTY_FILTER,
@@ -63,7 +63,6 @@ export function History({
 
   return (
     <>
-      <PageTitle title="History" />
       <div className="grid items-start gap-4 lg:grid-cols-12 lg:gap-5">
         <Card className="space-y-4 lg:sticky lg:top-6 lg:col-span-4" aria-label="Filters">
           <Field label="Search">
@@ -82,7 +81,7 @@ export function History({
             )}
           </Field>
 
-          <div role="group" aria-label="Type" className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1">
+          <div role="group" aria-label="Type" className="grid grid-cols-3 gap-1 rounded-full bg-black/5 p-1">
             {TYPE_OPTIONS.map(({ value, label }) => (
               <button
                 key={value}
@@ -93,7 +92,7 @@ export function History({
                   set({ type: value, category: keep ? filter.category : 'all' })
                 }}
                 className={cn(
-                  'min-h-11 rounded-lg text-sm font-semibold',
+                  'min-h-11 rounded-full text-sm font-semibold',
                   filter.type === value ? 'bg-white shadow-sm' : 'text-muted',
                 )}
               >
@@ -149,8 +148,8 @@ export function History({
                       aria-pressed={active}
                       onClick={() => set({ from, to })}
                       className={cn(
-                        'min-h-11 rounded-xl border text-sm font-medium',
-                        active ? 'border-accent bg-accent-soft text-accent' : 'border-slate-300 bg-white',
+                        'min-h-11 rounded-full border text-sm font-medium',
+                        active ? 'border-accent bg-accent-soft text-accent' : 'border-neutral-300 bg-white',
                       )}
                     >
                       {label}

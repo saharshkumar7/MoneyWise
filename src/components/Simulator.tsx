@@ -113,7 +113,7 @@ export function Simulator({
             onChange={setExtraPerDay}
           />
           <div aria-live="polite">
-            <p className="text-lg font-bold" data-testid="days-saved">
+            <p className="text-3xl font-medium tracking-tight" data-testid="days-saved">
               {headline}
             </p>
             <dl className="mt-3 grid grid-cols-2 gap-3">

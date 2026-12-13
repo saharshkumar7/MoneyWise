@@ -43,26 +43,32 @@ export function BudgetCard({
   }
   const { label, icon: Icon, ink, bar } = STATUS[status]
   return (
-    <Card className={className} data-testid="budget-card">
+    <Card className={cn('flex flex-col justify-between gap-4', className)} data-testid="budget-card">
       <CardHeader title="Monthly budget">
         <Button variant="ghost" className="-mr-3 px-3" onClick={onEdit}>
           <Pencil aria-hidden className="size-4" /> Edit budget
         </Button>
       </CardHeader>
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <p className="min-w-0 text-sm text-muted">
-          <span className="text-2xl font-bold text-ink">{formatINR(spent)}</span> of {formatINR(monthlyBudget)}
-        </p>
-        <p className={cn('flex shrink-0 items-center gap-1.5 text-sm font-semibold', ink)} data-testid="budget-status">
-          <Icon aria-hidden className="size-4" />
-          {label}
+      <div>
+        <div className="mb-3 flex items-end justify-between gap-3">
+          <p className="min-w-0 text-sm text-muted">
+            <span className="text-3xl font-medium tracking-tight text-ink">{formatINR(spent)}</span> of{' '}
+            {formatINR(monthlyBudget)}
+          </p>
+          <p
+            className={cn('flex shrink-0 items-center gap-1.5 text-sm font-semibold', ink)}
+            data-testid="budget-status"
+          >
+            <Icon aria-hidden className="size-4" />
+            {label}
+          </p>
+        </div>
+        <ProgressBar pct={Math.min(100, usedPct)} label="Monthly budget used" className={bar} />
+        <p className="mt-3 text-sm text-muted">
+          {Math.floor(usedPct)}% used this month ·{' '}
+          {remaining < 0 ? `${formatINR(-remaining)} over` : `${formatINR(remaining)} left`}
         </p>
       </div>
-      <ProgressBar pct={Math.min(100, usedPct)} label="Monthly budget used" className={bar} />
-      <p className="mt-3 text-sm text-muted">
-        {Math.floor(usedPct)}% used this month ·{' '}
-        {remaining < 0 ? `${formatINR(-remaining)} over` : `${formatINR(remaining)} left`}
-      </p>
     </Card>
   )
 }

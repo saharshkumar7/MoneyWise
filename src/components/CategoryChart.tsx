@@ -34,8 +34,8 @@ export default function CategoryChart({
   const data = [...slices].sort((a, b) => chartOrder(a.category) - chartOrder(b.category))
 
   return (
-    <div className="flex flex-col items-center gap-5 sm:flex-row">
-      <div className="relative size-52 shrink-0" aria-hidden>
+    <div className="flex flex-col items-center gap-6 sm:flex-row lg:gap-4 xl:gap-8">
+      <div className="relative size-56 shrink-0 lg:max-xl:size-40" aria-hidden>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className={cn('font-bold', total < 100_000 ? 'text-xl' : 'text-sm')}>{formatINR(total)}</span>
           <span className="text-xs text-muted">total spent</span>
@@ -47,24 +47,17 @@ export default function CategoryChart({
               dataKey="amount"
               nameKey="category"
               rootTabIndex={-1}
-              innerRadius="68%"
-              outerRadius="96%"
+              innerRadius="64%"
+              outerRadius="100%"
               paddingAngle={0}
-              stroke={data.length > 1 ? '#fff' : 'none'}
+              stroke={data.length > 1 ? '#f3f6f4' : 'none'}
               strokeWidth={3}
               isAnimationActive={false}
               onMouseEnter={(slice) => setHovered(String(slice.name))}
               onMouseLeave={() => setHovered(null)}
               shape={(props: PieSectorShapeProps) => {
                 const name = String(props.name)
-                return (
-                  <Sector
-                    {...props}
-                    cornerRadius={3}
-                    fill={colorOf(name)}
-                    opacity={hovered && hovered !== name ? 0.35 : 1}
-                  />
-                )
+                return <Sector {...props} fill={colorOf(name)} opacity={hovered && hovered !== name ? 0.35 : 1} />
               }}
             />
             <Tooltip content={<SliceTooltip />} wrapperStyle={{ zIndex: 10 }} />
@@ -81,14 +74,16 @@ export default function CategoryChart({
               onMouseEnter={() => setHovered(slice.category)}
               onMouseLeave={() => setHovered(null)}
               className={cn(
-                'flex min-h-11 w-full items-center gap-3 rounded-lg px-2 text-left text-sm',
-                hovered === slice.category && 'bg-slate-100',
+                'flex min-h-11 w-full items-center gap-3 rounded-full px-3 text-left lg:max-xl:px-2 text-sm',
+                hovered === slice.category && 'bg-white',
               )}
             >
-              <span className="size-3 shrink-0 rounded" style={{ background: colorOf(slice.category) }} />
+              <span className="size-3 shrink-0 rounded-full" style={{ background: colorOf(slice.category) }} />
               <span className="min-w-0 flex-1 truncate font-medium">{slice.category}</span>
               <span className="text-muted">{share(slice.sharePct)}</span>
-              <span className="min-w-20 shrink-0 text-right font-semibold">{formatINR(slice.amount)}</span>
+              <span className="min-w-20 shrink-0 lg:max-xl:min-w-12 text-right font-semibold">
+                {formatINR(slice.amount)}
+              </span>
               <span className="sr-only">Show entries</span>
             </button>
           </li>

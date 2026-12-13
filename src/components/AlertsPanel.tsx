@@ -1,39 +1,71 @@
-import { CircleCheck, Info, OctagonAlert, TriangleAlert } from 'lucide-react'
-import type { AlertTone, SmartAlert } from '../types/finance.ts'
-import { Card, CardHeader, Prose, cn } from './ui.tsx'
+import {
+  CalendarDays,
+  ChartPie,
+  CircleCheck,
+  Flame,
+  Info,
+  OctagonAlert,
+  Target,
+  TriangleAlert,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react'
+import type { AlertKind, AlertTone, SmartAlert } from '../types/finance.ts'
+import { cn } from './ui.tsx'
 
-export const TONES: Record<AlertTone, { icon: typeof Info; name: string; box: string; ink: string }> = {
-  success: { icon: CircleCheck, name: 'Good news', box: 'bg-emerald-50', ink: 'text-inflow-ink' },
-  info: { icon: Info, name: 'Info', box: 'bg-accent-soft', ink: 'text-accent' },
-  warning: { icon: TriangleAlert, name: 'Heads up', box: 'bg-amber-50', ink: 'text-amber-800' },
-  danger: { icon: OctagonAlert, name: 'Needs attention', box: 'bg-rose-50', ink: 'text-outflow-ink' },
+export const TONES: Record<AlertTone, { icon: LucideIcon; name: string; ink: string }> = {
+  success: { icon: CircleCheck, name: 'Good news', ink: 'text-inflow-ink' },
+  info: { icon: Info, name: 'Info', ink: 'text-ink' },
+  warning: { icon: TriangleAlert, name: 'Heads up', ink: 'text-amber-700' },
+  danger: { icon: OctagonAlert, name: 'Needs attention', ink: 'text-outflow-ink' },
 }
 
-export function AlertsPanel({ alerts, className }: { alerts: SmartAlert[]; className?: string }) {
+const TOPICS: Record<AlertKind, LucideIcon> = {
+  goal: Target,
+  category: ChartPie,
+  week: CalendarDays,
+  budget: Wallet,
+  streak: Flame,
+}
+
+/** One tile per alert. The goal alert leads, in green. */
+export function AlertsPanel({ alerts }: { alerts: SmartAlert[] }) {
   return (
-    <Card className={className} aria-label="Smart alerts" data-testid="smart-alerts">
-      <CardHeader title="Smart alerts" />
+    <section aria-label="Smart alerts" data-testid="smart-alerts">
+      <h2 className="mb-4 text-2xl font-medium tracking-tight">Smart alerts</h2>
       {alerts.length === 0 ? (
-        <p className="text-sm text-muted">Add an entry or set a goal, and alerts will show up here.</p>
+        <p className="text-muted">Add an entry or set a goal, and alerts will show up here.</p>
       ) : (
-        <ul className="space-y-2" aria-live="polite">
+        <ul
+          aria-live="polite"
+          className={cn(
+            'grid grid-cols-2 gap-3 lg:gap-5',
+            alerts.length === 5 ? 'lg:grid-cols-5' : alerts.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4',
+          )}
+        >
           {alerts.map((alert) => {
-            const { icon: Icon, name, box, ink } = TONES[alert.tone]
+            const { name, ink } = TONES[alert.tone]
+            const Icon = TOPICS[alert.id]
             return (
               <li
                 key={alert.id}
                 data-testid={`alert-${alert.id}`}
-                className={cn('flex items-start gap-3 rounded-xl px-3.5 py-3', box)}
+                className={cn(
+                  'flex min-w-0 flex-col justify-between gap-6 rounded-[1.75rem] p-4 last:odd:col-span-2 sm:p-6 lg:min-h-48 lg:last:odd:col-span-1',
+                  alert.id === 'goal' ? 'mint-wash' : 'bg-soft',
+                )}
               >
-                <Icon aria-label={name} className={cn('mt-0.5 size-4 shrink-0', ink)} />
-                <p className="min-w-0 text-sm font-medium">
-                  <Prose>{alert.message}</Prose>
+                <span className={cn('flex size-11 items-center justify-center rounded-full bg-white', ink)}>
+                  <Icon aria-label={name} className="size-5" />
+                </span>
+                <p className="text-[15px] leading-snug font-medium break-words sm:text-lg sm:leading-snug">
+                  {alert.message}
                 </p>
               </li>
             )
           })}
         </ul>
       )}
-    </Card>
+    </section>
   )
 }

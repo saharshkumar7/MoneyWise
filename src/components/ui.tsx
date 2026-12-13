@@ -6,9 +6,9 @@ import { twMerge } from 'tailwind-merge'
 export const cn = (...classes: ClassValue[]) => twMerge(clsx(classes))
 
 const BUTTON_STYLES = {
-  primary: 'bg-accent text-white hover:bg-indigo-700',
-  secondary: 'border border-line bg-white text-ink hover:bg-slate-50',
-  ghost: 'text-muted hover:bg-slate-100 hover:text-ink',
+  primary: 'bg-ink text-white hover:bg-black',
+  secondary: 'bg-white text-ink shadow-sm ring-1 ring-black/10 hover:bg-neutral-50',
+  ghost: 'text-muted hover:bg-black/5 hover:text-ink',
   danger: 'bg-outflow text-white hover:bg-rose-700',
 }
 
@@ -21,7 +21,7 @@ export function Button({
     <button
       type="button"
       className={cn(
-        'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors disabled:opacity-50',
+        'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-50',
         BUTTON_STYLES[variant],
         className,
       )}
@@ -37,7 +37,7 @@ export function IconButton({ label, className, ...props }: ComponentProps<'butto
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-slate-100 hover:text-ink',
+        'inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink',
         className,
       )}
       {...props}
@@ -46,49 +46,13 @@ export function IconButton({ label, className, ...props }: ComponentProps<'butto
 }
 
 export function Card({ className, ...props }: ComponentProps<'section'>) {
-  return <section className={cn('min-w-0 rounded-2xl border border-line bg-white p-5', className)} {...props} />
-}
-
-/**
- * Text that mixes words and figures. Inter's tabular figures also widen hyphens
- * ("no - spend"), so only the figures get them.
- */
-export function Prose({ children }: { children: string }) {
-  return (
-    <span className="normal-nums">
-      {children.split(/(₹?\d[\d,.]*\d%?|₹?\d%?)/).map((part, index) =>
-        index % 2 === 1 ? (
-          <span key={index} className="tabular-nums">
-            {part}
-          </span>
-        ) : (
-          part
-        ),
-      )}
-    </span>
-  )
-}
-
-/** Steps the size down for long amounts, which must never wrap in the middle of a number. */
-export function amountSize(text: string): string {
-  if (text.length > 12) return 'text-sm whitespace-nowrap sm:text-base'
-  if (text.length > 9) return 'text-base whitespace-nowrap sm:text-lg'
-  return 'text-xl whitespace-nowrap sm:text-2xl'
+  return <section className={cn('min-w-0 rounded-[1.75rem] bg-soft p-5 sm:p-6', className)} {...props} />
 }
 
 export function CardHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="-mt-2 mb-2 flex min-h-11 items-center justify-between gap-3">
-      <h2 className="text-base font-semibold normal-nums">{title}</h2>
-      {children}
-    </div>
-  )
-}
-
-export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
-  return (
-    <div className="mb-5 flex min-h-11 flex-wrap items-center justify-between gap-3">
-      <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+      <h2 className="text-lg font-medium tracking-tight">{title}</h2>
       {children}
     </div>
   )
@@ -96,8 +60,8 @@ export function PageTitle({ title, children }: { title: string; children?: React
 
 export const inputClass = (invalid?: boolean) =>
   cn(
-    'block min-h-11 w-full min-w-0 rounded-xl border bg-white px-3 text-ink placeholder:text-slate-500',
-    invalid ? 'border-outflow' : 'border-slate-300',
+    'block min-h-11 w-full min-w-0 rounded-2xl border bg-white px-3.5 text-ink placeholder:text-neutral-500',
+    invalid ? 'border-outflow' : 'border-neutral-300',
   )
 
 /** Label, control and error message, wired together for screen readers. */
@@ -165,7 +129,7 @@ export function DateInput({
       onChange={sync}
       onKeyUp={sync}
       onBlur={sync}
-      className={cn(inputClass(props['aria-invalid'] === true), 'appearance-none normal-nums', className)}
+      className={cn(inputClass(props['aria-invalid'] === true), 'appearance-none', className)}
       {...props}
     />
   )
@@ -238,7 +202,17 @@ export function ConfirmModal({
   )
 }
 
-export function ProgressBar({ pct, label, className }: { pct: number; label: string; className?: string }) {
+export function ProgressBar({
+  pct,
+  label,
+  className,
+  trackClassName,
+}: {
+  pct: number
+  label: string
+  className?: string
+  trackClassName?: string
+}) {
   return (
     <div
       role="progressbar"
@@ -246,7 +220,7 @@ export function ProgressBar({ pct, label, className }: { pct: number; label: str
       aria-valuenow={Math.floor(pct)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200"
+      className={cn('h-3 w-full overflow-hidden rounded-full bg-black/10', trackClassName)}
     >
       <div
         className={cn('h-full rounded-full bg-inflow transition-[width] duration-700 ease-out', className)}

@@ -1,7 +1,7 @@
 import { Crown, Flame, Flag, Lock, Medal, PiggyBank, Trophy, type LucideIcon } from 'lucide-react'
 import { milestoneBadges, noSpendStreak } from '../lib/finance.ts'
 import type { SavingsGoal, Transaction } from '../types/finance.ts'
-import { Card, CardHeader, Prose, cn } from './ui.tsx'
+import { Card, CardHeader, cn } from './ui.tsx'
 
 const ICONS: Record<string, LucideIcon> = {
   'first-saver': PiggyBank,
@@ -33,10 +33,10 @@ export function Badges({
         </p>
       </CardHeader>
       <div className="mb-4 flex items-center gap-3">
-        <Flame aria-hidden className={cn('size-9', current > 0 ? 'text-orange-600' : 'text-slate-400')} />
+        <Flame aria-hidden className={cn('size-9', current > 0 ? 'text-orange-600' : 'text-neutral-400')} />
         <div>
           <p className="font-semibold" data-testid="streak">
-            <Prose>{`${current}-day no-spend streak`}</Prose>
+            {`${current}-day no-spend streak`}
           </p>
           <p className="text-sm text-muted">Longest so far: {longest === 1 ? '1 day' : `${longest} days`}</p>
         </div>
@@ -49,11 +49,11 @@ export function Badges({
               key={id}
               data-testid={`badge-${id}`}
               data-unlocked={unlocked}
-              className={cn('rounded-xl border p-3.5', unlocked ? 'border-emerald-200 bg-emerald-50' : 'border-line')}
+              className={cn('rounded-3xl p-4', unlocked ? 'mint-wash' : 'bg-white')}
             >
-              <Icon aria-hidden className={cn('size-5', unlocked ? 'text-inflow-ink' : 'text-slate-400')} />
+              <Icon aria-hidden className={cn('size-5', unlocked ? 'text-inflow-ink' : 'text-neutral-400')} />
               <p className={cn('mt-2 text-sm font-semibold', !unlocked && 'text-muted')}>
-                <Prose>{title}</Prose>
+                {title}
                 <span className="sr-only">{unlocked ? ', unlocked' : ', locked'}</span>
               </p>
               <p className="mt-0.5 text-sm text-muted">{description}</p>

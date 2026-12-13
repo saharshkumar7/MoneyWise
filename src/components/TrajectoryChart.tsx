@@ -3,9 +3,9 @@ import { formatDate, formatShortDate } from '../lib/dates.ts'
 import { formatINR } from '../lib/format.ts'
 import type { TrajectoryPoint } from '../lib/simulator.ts'
 
-const CURRENT = '#94a3b8'
-const PLAN = '#4f46e5'
-const INK = '#526077'
+const CURRENT = '#8b9791'
+const PLAN = '#0b7a4b'
+const INK = '#52605a'
 
 const compact = new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 })
 const axisRupees = (value: number) => (value < 10_000 ? formatINR(value) : `₹${compact.format(value)}`)
@@ -33,7 +33,7 @@ function PointTooltip({ active, payload }: { active?: boolean; payload?: readonl
 
 export default function TrajectoryChart({ points, target }: { points: TrajectoryPoint[]; target: number }) {
   return (
-    <div>
+    <div className="rounded-3xl bg-white p-4 sm:p-5">
       <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
         <Key color={CURRENT} label="Current pace" />
         <Key color={PLAN} label="Your plan" />
@@ -41,13 +41,13 @@ export default function TrajectoryChart({ points, target }: { points: Trajectory
       <div className="h-64" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={points} margin={{ top: 24, right: 16, bottom: 0, left: 0 }} accessibilityLayer={false}>
-            <CartesianGrid vertical={false} stroke="#e2e8f0" />
+            <CartesianGrid vertical={false} stroke="#e3e9e6" />
             <XAxis
               dataKey="date"
               tickFormatter={formatShortDate}
               tick={{ fill: INK, fontSize: 12 }}
               tickLine={false}
-              axisLine={{ stroke: '#cbd5e1' }}
+              axisLine={{ stroke: '#c3ccc7' }}
               minTickGap={40}
               tickMargin={8}
             />
@@ -60,7 +60,7 @@ export default function TrajectoryChart({ points, target }: { points: Trajectory
               axisLine={false}
               width={58}
             />
-            <Tooltip content={<PointTooltip />} cursor={{ stroke: '#cbd5e1' }} />
+            <Tooltip content={<PointTooltip />} cursor={{ stroke: '#c3ccc7' }} />
             <ReferenceLine
               y={target}
               stroke={INK}
@@ -75,7 +75,7 @@ export default function TrajectoryChart({ points, target }: { points: Trajectory
               }}
             />
             <Line dataKey="current" stroke={CURRENT} strokeWidth={2} dot={false} isAnimationActive={false} />
-            <Line dataKey="simulated" stroke={PLAN} strokeWidth={2} dot={false} isAnimationActive={false} />
+            <Line dataKey="simulated" stroke={PLAN} strokeWidth={3} dot={false} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>

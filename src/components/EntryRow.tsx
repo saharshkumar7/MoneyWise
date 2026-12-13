@@ -2,7 +2,7 @@ import { Pencil, Trash2 } from 'lucide-react'
 import { formatINR } from '../lib/format.ts'
 import type { Transaction } from '../types/finance.ts'
 import { CategoryIcon } from './categories.tsx'
-import { IconButton, Prose, cn } from './ui.tsx'
+import { IconButton, cn } from './ui.tsx'
 
 export function EntryRow({
   entry,
@@ -23,16 +23,14 @@ export function EntryRow({
     <li className="flex items-center gap-3 py-2.5" data-testid="entry-row">
       <span
         className={cn(
-          'flex size-10 shrink-0 items-center justify-center rounded-xl',
-          incoming ? 'bg-emerald-50 text-inflow-ink' : 'bg-slate-100 text-slate-600',
+          'flex size-11 shrink-0 items-center justify-center rounded-full',
+          incoming ? 'bg-emerald-100 text-inflow-ink' : 'bg-white text-ink',
         )}
       >
         <CategoryIcon category={entry.category} className="size-[18px]" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-sm font-medium break-words">
-          <Prose>{title}</Prose>
-        </p>
+        <p className="line-clamp-2 text-sm font-medium break-words">{title}</p>
         {subtitle && <p className="truncate text-sm text-muted">{subtitle}</p>}
       </div>
       <div className="flex shrink-0 flex-col items-end sm:flex-row sm:items-center sm:gap-2">

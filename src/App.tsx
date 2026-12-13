@@ -1,10 +1,12 @@
 import { useCallback, useState } from 'react'
 import { BudgetForm } from './components/BudgetCard.tsx'
+import { DashboardHero } from './components/DashboardHero.tsx'
 import { DataModal } from './components/DataModal.tsx'
 import { DemoBanner } from './components/DemoBanner.tsx'
 import { EntryForm } from './components/EntryForm.tsx'
 import { GoalForm } from './components/GoalForm.tsx'
-import { BottomNav, MobileHeader, Sidebar } from './components/Navigation.tsx'
+import { HeroPanel } from './components/HeroPanel.tsx'
+import { BottomNav, TopBar } from './components/Navigation.tsx'
 import { Toast, type ToastMessage } from './components/Toast.tsx'
 import { ConfirmModal } from './components/ui.tsx'
 import { EMPTY_FILTER } from './lib/finance.ts'
@@ -29,6 +31,12 @@ const LOAD_NOTICES = {
   loaded: null,
   repaired: 'Some saved entries could not be read and were left out. A backup copy was kept in this browser.',
   unreadable: 'Your saved data could not be read, so demo data was loaded. A backup copy was kept in this browser.',
+}
+
+const PAGE_INTROS = {
+  history: { title: 'History', text: 'Every rupee in and out, newest first.' },
+  goal: { title: 'Goal', text: 'Your target, your budget and the quickest way there.' },
+  coach: { title: 'Coach', text: 'Advice worked out from your own entries.' },
 }
 
 export default function App() {
@@ -67,45 +75,54 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-dvh">
-      <Sidebar route={route} onAdd={addEntry} onData={open('data')} />
-      <div className="min-w-0 flex-1">
-        <MobileHeader onData={open('data')} />
-        {money.state.isDemo && !bannerHidden && (
-          <DemoBanner onReset={open('reset')} onClear={open('clear')} onDismiss={() => setBannerHidden(true)} />
+    <div className="min-h-dvh">
+      {money.state.isDemo && !bannerHidden && (
+        <DemoBanner onReset={open('reset')} onClear={open('clear')} onDismiss={() => setBannerHidden(true)} />
+      )}
+      {money.saveFailed && (
+        <p role="alert" className="bg-rose-50 px-4 py-3 text-center text-sm font-medium">
+          Your browser is blocking storage, so changes will be lost when you close this tab.
+        </p>
+      )}
+      <HeroPanel>
+        <TopBar route={route} onAdd={addEntry} onData={open('data')} />
+        {route === 'dashboard' ? (
+          <DashboardHero state={money.state} today={money.today} onAdd={addEntry} />
+        ) : (
+          <section aria-label={PAGE_INTROS[route].title} className="pt-4 pb-9 lg:pt-8 lg:pb-14">
+            <h1 className="text-[2.6rem] leading-tight font-medium tracking-[-0.035em] lg:text-6xl">
+              {PAGE_INTROS[route].title}
+            </h1>
+            <p className="mt-2 text-neutral-700 lg:text-lg">{PAGE_INTROS[route].text}</p>
+          </section>
         )}
-        {money.saveFailed && (
-          <p role="alert" className="border-b border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium lg:px-8">
-            Your browser is blocking storage, so changes will be lost when you close this tab.
-          </p>
+      </HeroPanel>
+      <main className="mx-auto max-w-[1240px] px-4 pt-5 pb-32 lg:px-8 lg:pt-8 lg:pb-16">
+        {route === 'dashboard' && (
+          <Dashboard
+            money={money}
+            onAdd={addEntry}
+            onQuickAdd={(initial) => setDialog({ kind: 'entry', initial, prefilled: true })}
+            onEditGoal={open('goal')}
+            onEditBudget={open('budget')}
+            onShowCategory={showCategory}
+            onLoadDemo={resetDemo}
+          />
         )}
-        <main className="mx-auto max-w-6xl px-4 pt-5 pb-32 lg:px-8 lg:pt-7 lg:pb-12">
-          {route === 'dashboard' && (
-            <Dashboard
-              money={money}
-              onAdd={addEntry}
-              onQuickAdd={(initial) => setDialog({ kind: 'entry', initial, prefilled: true })}
-              onEditGoal={open('goal')}
-              onEditBudget={open('budget')}
-              onShowCategory={showCategory}
-              onLoadDemo={resetDemo}
-            />
-          )}
-          {route === 'history' && (
-            <History
-              money={money}
-              filter={filter}
-              onFilter={setFilter}
-              onAdd={addEntry}
-              onEdit={editEntry}
-              onDelete={deleteEntry}
-              onLoadDemo={resetDemo}
-            />
-          )}
-          {route === 'goal' && <Goal money={money} onEditGoal={open('goal')} onEditBudget={open('budget')} />}
-          {route === 'coach' && <Coach money={money} />}
-        </main>
-      </div>
+        {route === 'history' && (
+          <History
+            money={money}
+            filter={filter}
+            onFilter={setFilter}
+            onAdd={addEntry}
+            onEdit={editEntry}
+            onDelete={deleteEntry}
+            onLoadDemo={resetDemo}
+          />
+        )}
+        {route === 'goal' && <Goal money={money} onEditGoal={open('goal')} onEditBudget={open('budget')} />}
+        {route === 'coach' && <Coach money={money} />}
+      </main>
       <BottomNav route={route} onAdd={addEntry} />
       <Toast toast={toast} onDismiss={dismissToast} />
 

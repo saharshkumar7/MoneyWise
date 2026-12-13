@@ -7,7 +7,7 @@ Build a browser-based pocket money and savings tracker for students that runs 10
 - React 19 + TypeScript (strict mode) + Vite
 - Tailwind CSS v4 + `lucide-react` + `recharts`
 - Testing: `vitest` (unit tests for pure logic) + `@playwright/test` (E2E desktop + mobile tests)
-- Deployment target: Static build on Vercel (`npm run build`)
+- Deployment target: Static build on GitHub Pages at `/moneywise/` (`npm run build`, published by `.github/workflows/pages.yml`). Keep asset paths relative.
 
 ## Hard Competition Rules (Never Violate)
 1. **Zero Auth / Zero Backend / Zero Secrets:** App opens directly into working UI in an Incognito window. Never call external paid APIs or store keys.
@@ -60,11 +60,11 @@ Build a browser-based pocket money and savings tracker for students that runs 10
 - **Sorting (F2):** Always sort history newest-first by `date` descending, then `createdAt` descending.
 
 ## UI & Mobile Design Standards
-- Aesthetic: Clean, modern Indian fintech aesthetic (crisp off-white `#F8FAFC` light surface, high-contrast slate ink `#0F172A`, emerald `#059669` for inflows/savings, rose `#E11D48` for outflows, indigo `#4F46E5` accent, subtle borders, generous spacing, zero visual clutter).
+- Aesthetic: one soft mint gradient hero with a live phone graphic, borderless grey tiles (`#F3F6F4`) on white, near-black pill buttons (`#0B1512`), one dark card with a green glow per page, Figtree at medium weight with large headings. Emerald `#059669` for inflows/savings, rose `#E11D48` for outflows. No indigo, no outlined boxes, nothing cropped or covered in the graphics.
 - Use `tabular-nums` (`font-variant-numeric: tabular-nums`) on EVERY currency figure, percentage, and date.
 - Format currency using Indian numbering (`Intl.NumberFormat('en-IN')`) with `₹` prefix.
 - Mobile (`375×812`): Sticky bottom navigation bar (`Dashboard`, `History`, `+ Add`, `Goal`, `Coach`), minimum 44px touch targets, zero horizontal overflow (`scrollWidth <= innerWidth`), stacked cards, readable chart labels.
-- Desktop (`1440×900`): Responsive sidebar or top nav + clean bento dashboard grid.
+- Desktop (`1440×900`): Top nav inside the hero + clean bento dashboard grid.
 
 ## Code Hygiene
 - Keep all business math, date parsing, NLP quick-add parsing, validation, and coach heuristics in pure TypeScript modules under `src/lib/` with 100% unit test coverage.

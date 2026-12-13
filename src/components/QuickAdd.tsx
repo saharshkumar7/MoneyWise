@@ -4,11 +4,13 @@ import { formatRelativeDate } from '../lib/dates.ts'
 import { formatINR } from '../lib/format.ts'
 import { parseQuickAdd } from '../lib/quickAddParser.ts'
 import type { TransactionInput } from '../lib/validation.ts'
-import { Button, Prose, cn, inputClass } from './ui.tsx'
+import { Button, cn, inputClass } from './ui.tsx'
 
 function Chip({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <li className={cn('max-w-full truncate rounded-lg bg-slate-100 px-2.5 py-1 font-medium', className)}>{children}</li>
+    <li className={cn('max-w-full truncate rounded-lg bg-neutral-100 px-2.5 py-1 font-medium', className)}>
+      {children}
+    </li>
   )
 }
 
@@ -54,11 +56,7 @@ export function QuickAdd({ today, onFill }: { today: string; onFill: (input: Tra
             {result.amount !== null && <Chip>{formatINR(result.amount)}</Chip>}
             <Chip>{result.input.category}</Chip>
             {result.input.date && <Chip>{formatRelativeDate(result.input.date, today)}</Chip>}
-            {result.input.note && (
-              <Chip>
-                “<Prose>{result.input.note}</Prose>”
-              </Chip>
-            )}
+            {result.input.note && <Chip>“{result.input.note}”</Chip>}
             {result.problem && <li className="px-1 font-medium text-outflow-ink">{result.problem}</li>}
           </ul>
         ) : (

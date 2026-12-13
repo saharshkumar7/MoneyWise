@@ -3,6 +3,7 @@ import type { Transaction, TransactionType } from '../types/finance.ts'
 import {
   EMPTY_FILTER,
   amountRemaining,
+  balanceHistory,
   budgetAlert,
   budgetStats,
   categoryAlert,
@@ -242,6 +243,18 @@ describe('no-spend streak', () => {
       '2-day no-spend streak. Reach 3 days to earn a badge.',
     )
     expect(streakAlert([tx('out', 5, '2026-12-10')], TODAY)?.message).toBe('3-day no-spend streak. Keep it going!')
+  })
+})
+
+describe('balanceHistory', () => {
+  it('gives the balance at the end of each day', () => {
+    const list = [tx('in', 100, '2026-11-01'), tx('out', 30, '2026-12-12'), tx('in', 5), tx('in', 999, '2026-12-14')]
+    expect(balanceHistory(list, TODAY, 3)).toEqual([
+      { date: '2026-12-11', balance: 100 },
+      { date: '2026-12-12', balance: 70 },
+      { date: '2026-12-13', balance: 75 },
+    ])
+    expect(balanceHistory([], TODAY)).toHaveLength(14)
   })
 })
 

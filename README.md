@@ -4,7 +4,7 @@ A pocket money and savings tracker for students. Log what comes in and what goes
 
 It runs entirely in the browser. There is no login, no server and no API key, and your entries never leave your device.
 
-- **Live app:** _add your Vercel link here_
+- **Live app:** https://saharshkumar7.github.io/moneywise/
 - **Demo video:** _add your video link here_
 
 ![MoneyWise dashboard on desktop](docs/desktop-dashboard.png)
@@ -87,7 +87,7 @@ npm run build             # static site in dist/
 npm run preview
 ```
 
-To deploy on Vercel, import the repository and keep the detected Vite settings. No environment variables are needed.
+Every push to `main` is tested, built and published to GitHub Pages by [pages.yml](.github/workflows/pages.yml). The same build also runs on any static host, such as Vercel, with no environment variables.
 
 ## Tools, AI and libraries used
 
@@ -101,8 +101,9 @@ To deploy on Vercel, import the repository and keep the detected Vite settings. 
 | Recharts | Category and simulator charts |
 | Lucide React | Icons |
 | clsx, tailwind-merge | Combining CSS classes |
-| Inter, via Fontsource | Typeface, served with the app |
+| Figtree, via Fontsource | Typeface, served with the app |
 | Vitest | Unit tests |
 | Playwright | Browser tests and the screenshots above |
 | Oxlint, Prettier | Code checks and formatting |
-| Vercel | Hosting |
+| GitHub Pages and GitHub Actions | Hosting and publishing |
+| Dribbble, v0 | Browsed for visual inspiration. No artwork or code was copied |

@@ -1,12 +1,12 @@
-import { Database, LayoutDashboard, Plus, ReceiptText, Sparkles, Target } from 'lucide-react'
+import { Database, LayoutGrid, MessageCircle, Plus, ReceiptText, Target } from 'lucide-react'
 import { goTo, type Route } from '../state/useRoute.ts'
 import { Button, IconButton, cn } from './ui.tsx'
 
 const ITEMS = [
-  { route: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { route: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
   { route: 'history', label: 'History', icon: ReceiptText },
   { route: 'goal', label: 'Goal', icon: Target },
-  { route: 'coach', label: 'Coach', icon: Sparkles },
+  { route: 'coach', label: 'Coach', icon: MessageCircle },
 ] as const
 
 interface NavProps {
@@ -15,53 +15,37 @@ interface NavProps {
   onData: () => void
 }
 
-function Brand() {
+export function TopBar({ route, onAdd, onData }: NavProps) {
   return (
-    <div className="flex items-center gap-2.5">
-      <img src="/favicon.svg" alt="" className="size-8" />
-      <span className="text-lg font-bold tracking-tight">MoneyWise</span>
-    </div>
-  )
-}
-
-export function Sidebar({ route, onAdd, onData }: NavProps) {
-  return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-white p-5 lg:flex">
-      <Brand />
-      <Button variant="primary" className="mt-7" onClick={onAdd}>
-        <Plus aria-hidden className="size-4" /> Add entry
-      </Button>
-      <nav aria-label="Main" className="mt-5 space-y-1">
-        {ITEMS.map(({ route: to, label, icon: Icon }) => (
+    <header className="flex items-center justify-between gap-4 py-3 lg:py-5">
+      <div className="flex items-center gap-2.5 lg:w-60">
+        <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-9" />
+        <span className="text-xl font-semibold tracking-tight">MoneyWise</span>
+      </div>
+      <nav aria-label="Main" className="hidden gap-1 rounded-full bg-white/60 p-1 lg:flex">
+        {ITEMS.map(({ route: to, label }) => (
           <button
             key={to}
             type="button"
             aria-current={route === to ? 'page' : undefined}
             onClick={() => goTo(to)}
             className={cn(
-              'flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium',
-              route === to ? 'bg-accent-soft font-semibold text-accent' : 'text-muted hover:bg-slate-50 hover:text-ink',
+              'min-h-11 rounded-full px-5 text-sm font-medium transition-colors',
+              route === to ? 'bg-white shadow-sm' : 'text-neutral-700 hover:bg-white/60 hover:text-ink',
             )}
           >
-            <Icon aria-hidden className="size-5" />
             {label}
           </button>
         ))}
       </nav>
-      <Button variant="ghost" className="mt-auto justify-start px-3" onClick={onData}>
-        <Database aria-hidden className="size-5" /> Your data
-      </Button>
-    </aside>
-  )
-}
-
-export function MobileHeader({ onData }: { onData: () => void }) {
-  return (
-    <header className="flex items-center justify-between border-b border-line bg-white px-4 py-2 lg:hidden">
-      <Brand />
-      <IconButton label="Your data" onClick={onData} className="-mr-2">
-        <Database className="size-5" />
-      </IconButton>
+      <div className="flex items-center justify-end gap-2 lg:w-60">
+        <IconButton label="Your data" onClick={onData} className="bg-white/60 text-ink hover:bg-white">
+          <Database className="size-[18px]" />
+        </IconButton>
+        <Button variant="primary" className="hidden lg:inline-flex" onClick={onAdd}>
+          <Plus aria-hidden className="size-4" /> Add entry
+        </Button>
+      </div>
     </header>
   )
 }
@@ -75,7 +59,7 @@ export function BottomNav({ route, onAdd }: Omit<NavProps, 'onData'>) {
       onClick={() => goTo(to)}
       className={cn(
         'flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium',
-        route === to ? 'font-semibold text-accent' : 'text-muted',
+        route === to ? 'text-mint' : 'text-neutral-300',
       )}
     >
       <Icon aria-hidden className="size-5" />
@@ -85,18 +69,16 @@ export function BottomNav({ route, onAdd }: Omit<NavProps, 'onData'>) {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 items-center border-t border-line bg-white pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] lg:hidden"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 grid grid-cols-5 items-center rounded-[1.75rem] bg-ink px-1 py-1 shadow-[0_16px_36px_-8px_rgb(5_40_25/0.55)] lg:hidden"
     >
       {ITEMS.slice(0, 2).map(item)}
       <button
         type="button"
+        aria-label="Add"
         onClick={onAdd}
-        className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-accent"
+        className="mx-auto flex size-13 items-center justify-center rounded-full bg-mint text-ink"
       >
-        <span className="flex size-9 items-center justify-center rounded-full bg-accent text-white">
-          <Plus aria-hidden className="size-5" />
-        </span>
-        Add
+        <Plus aria-hidden className="size-6" />
       </button>
       {ITEMS.slice(2).map(item)}
     </nav>

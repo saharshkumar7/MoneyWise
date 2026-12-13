@@ -142,6 +142,19 @@ export function noSpendStreak(transactions: readonly Transaction[], today: strin
   return { current, longest: Math.max(longest, current) }
 }
 
+export interface BalancePoint {
+  date: string
+  balance: number
+}
+
+/** End-of-day balance for each of the last `days` days, today included. */
+export function balanceHistory(transactions: readonly Transaction[], today: string, days = 14): BalancePoint[] {
+  return Array.from({ length: days }, (_, index) => {
+    const date = addDays(today, index - days + 1)
+    return { date, balance: currentBalance(transactions.filter((t) => t.date <= date)) }
+  })
+}
+
 /** Highest end-of-day balance so far. */
 export function peakBalance(transactions: readonly Transaction[]): number {
   const byDay = groupBy(transactions, (t) => t.date)
