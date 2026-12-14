@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  // Relative paths let the same build run at a domain root or under /moneywise/ on GitHub Pages.
+  // Relative paths let the same build run at a domain root or under /MoneyWise/ on GitHub Pages.
   base: './',
   plugins: [react(), tailwindcss()],
   test: {

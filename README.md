@@ -4,7 +4,7 @@ A pocket money and savings tracker for students. Log what comes in and what goes
 
 It runs entirely in the browser. There is no login, no server and no API key, and your entries never leave your device.
 
-- **Live app:** https://saharshkumar7.github.io/moneywise/
+- **Live app:** https://saharshkumar7.github.io/MoneyWise/
 - **Demo video:** _add your video link here_
 
 ![MoneyWise dashboard on desktop](docs/desktop-dashboard.png)

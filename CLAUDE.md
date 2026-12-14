@@ -7,7 +7,7 @@ Build a browser-based pocket money and savings tracker for students that runs 10
 - React 19 + TypeScript (strict mode) + Vite
 - Tailwind CSS v4 + `lucide-react` + `recharts`
 - Testing: `vitest` (unit tests for pure logic) + `@playwright/test` (E2E desktop + mobile tests)
-- Deployment target: Static build on GitHub Pages at `/moneywise/` (`npm run build`, published by `.github/workflows/pages.yml`). Keep asset paths relative.
+- Deployment target: Static build on GitHub Pages at `/MoneyWise/` (case-sensitive, must match the repo name) (`npm run build`, published by `.github/workflows/pages.yml`). Keep asset paths relative.
 
 ## Hard Competition Rules (Never Violate)
 1. **Zero Auth / Zero Backend / Zero Secrets:** App opens directly into working UI in an Incognito window. Never call external paid APIs or store keys.
